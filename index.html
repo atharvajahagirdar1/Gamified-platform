@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rural STEM Explorer</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for a similar font style -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles to match the design */
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .app-screen {
+            background-image: linear-gradient(to bottom, #a2bcae, #d7c9b8);
+        }
+        .btn-get-started {
+            background-color: #4fb8a6;
+            box-shadow: 0 4px 15px -3px rgba(79, 184, 166, 0.6);
+        }
+        .btn-lang {
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-lang:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px -3px rgba(0, 0, 0, 0.1);
+        }
+        .btn-lang.active {
+            border-color: #3f9a8a;
+            color: #3f9a8a;
+            font-weight: 600;
+        }
+        /* Styles for the dashboard */
+        .xp-progress-bar {
+            transform: rotate(-90deg);
+        }
+        .bottom-nav {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+        }
+        .games-library-bg {
+             background-image: linear-gradient(to bottom, #a2bcae, #c5d7cf);
+        }
+        .teacher-dashboard-bg {
+            background-color: #4a6b6f;
+        }
+        .achievements-bg {
+            background-color: #f4f6f8;
+        }
+        .quiz-option-btn {
+            transition: transform 0.2s ease-in-out;
+        }
+        .quiz-option-btn:hover {
+            transform: scale(1.03);
+        }
+        /* Memory Game Styles */
+        .game-card {
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+        .game-card.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        .donut-chart {
+            background: conic-gradient(#fb923c 0% 35%, #34d399 35% 70%, #60a5fa 70% 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-200">
+
+    <!-- Landing Screen -->
+    <div id="landing-screen" class="app-screen w-full min-h-screen p-6 flex flex-col items-center justify-evenly text-center text-slate-800">
+        
+        <div class="flex flex-col items-center gap-4">
+            <div class="w-24 h-24">
+                <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M100 175C141.421 175 175 141.421 175 100C175 58.5786 141.421 25 100 25C58.5786 25 25 58.5786 25 100C25 141.421 58.5786 175 100 175Z" fill="#FDEEDC"/><path d="M100 40C100 40 120 45 140 60C140 60 150 100 140 140C140 140 120 160 100 160" stroke="#E6A23C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 40C100 40 80 45 60 60C60 60 50 100 60 140C60 140 80 160 100 160" stroke="#E6A23C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 160V40" stroke="#E6A23C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M140 60H60" stroke="#E6A23C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M130 90H70" stroke="#E6A23C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M135 120H65" stroke="#E6A23C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 50C115 50 125 70 110 85C95 100 100 120 100 120" stroke="#67C23A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 120C100 125 105 130 110 125C115 120 110 115 105 120" stroke="#67C23A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 120C95 125 90 130 85 125C80 120 85 115 90 120" stroke="#67C23A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="140" cy="70" r="20" fill="#409EFF" stroke="#FFFFFF" stroke-width="4"/><path d="M140 55V85" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M132 62L148 78" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M132 78L148 62" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M130 70H150" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h1 class="text-3xl font-bold tracking-wider text-slate-800">RURAL STEM EXPLORER</h1>
+        </div>
+        <div class="flex flex-col items-center gap-5 w-full">
+            <h2 class="text-sm font-semibold uppercase tracking-widest text-slate-700">Language Selection</h2>
+            <div class="flex items-center justify-center gap-3 w-full">
+                <button class="btn-lang bg-white/80 backdrop-blur-sm text-lg font-medium py-2 px-6 rounded-full shadow-md border-2 border-transparent">తెలుగు</button>
+                <button class="btn-lang bg-white/80 backdrop-blur-sm text-lg font-medium py-2 px-6 rounded-full shadow-md border-2 border-transparent">ENGLISH</button>
+                <button class="btn-lang bg-white/80 backdrop-blur-sm text-lg font-medium py-2 px-6 rounded-full shadow-md border-2 border-transparent">ಕನ್ನಡ</button>
+                <div class="w-8 h-8 ml-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-full h-full text-blue-500"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" /></svg>
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-col items-center gap-4 w-full">
+            <button class="btn-get-started text-white text-xl font-bold py-4 w-full max-w-xs rounded-full shadow-lg transition-transform hover:scale-105">
+                GET STARTED
+            </button>
+            <p class="text-xs text-slate-600 mt-2">First-time setup → saves language in device.</p>
+        </div>
+    </div>
+
+    <!-- Student Dashboard Screen (Initially Hidden) -->
+    <div id="dashboard-screen" class="app-screen w-full min-h-screen flex-col items-center text-slate-800 hidden">
+        <main class="w-full p-6 flex-grow">
+            <header id="dashboard-header" class="flex items-center justify-between w-full mb-8 cursor-pointer"><div class="flex items-center gap-3"><img src="https://placehold.co/48x48/FDEEDC/4A4A4A?text=R" alt="User Avatar" class="w-12 h-12 rounded-full border-2 border-white"><h1 id="user-greeting" class="text-2xl font-bold">Hi, Riya!</h1></div></header>
+            <section class="flex flex-col items-center mb-8"><h2 class="text-sm font-semibold uppercase tracking-widest text-slate-700 mb-4">XP Progress</h2><div class="relative w-48 h-48"><svg class="w-full h-full xp-progress-bar" viewBox="0 0 100 100"><circle class="text-gray-300/50" stroke-width="10" stroke="currentColor" fill="transparent" r="45" cx="50" cy="50"/><circle class="text-green-500" stroke-width="10" stroke-linecap="round" stroke="currentColor" fill="transparent" r="45" cx="50" cy="50" style="stroke-dasharray: 282.6; stroke-dashoffset: 70.65;"/></svg><div class="absolute inset-0 flex flex-col items-center justify-center"><span class="text-3xl font-bold text-slate-800">1500</span><span class="text-sm text-slate-600">/ 2000 XP</span></div></div></section>
+            <section class="grid grid-cols-3 gap-4 mb-8"><button id="play-game-btn" class="bg-white/80 backdrop-blur-sm p-4 rounded-xl shadow-md flex flex-col items-center gap-2"><svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Play Game</button><button id="daily-quiz-btn" class="bg-white/80 backdrop-blur-sm p-4 rounded-xl shadow-md flex flex-col items-center gap-2"><svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>Daily Quiz</button><button id="achievements-btn" class="bg-white/80 backdrop-blur-sm p-4 rounded-xl shadow-md flex flex-col items-center gap-2"><svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 11l3-3m0 0l3 3m-3-3v8m0-13a9 9 0 110 18 9 9 0 010-18z"></path></svg>Achievements</button></section>
+            <section class="bg-slate-700/80 text-white p-4 rounded-xl shadow-lg"><h3 class="font-bold mb-3">TODAY'S TASK</h3><div class="bg-slate-600/50 p-3 rounded-lg flex items-center justify-between mb-4"><div class="flex items-center gap-3"><input type="checkbox" class="form-checkbox h-5 w-5 text-green-500 rounded focus:ring-0" checked><span>Complete Solar System Module</span></div><span class="text-xs text-gray-300">Tools - Due Today</span></div><div class="grid grid-cols-2 gap-3"><button class="bg-white/20 p-3 rounded-lg flex items-center justify-center gap-2"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>Explore Topics</button><button class="bg-white/20 p-3 rounded-lg flex items-center justify-center gap-2"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Quick Lesson</button></div></section>
+        </main>
+        <footer class="bottom-nav w-full sticky bottom-0 p-2 rounded-t-2xl shadow-t-lg"><div class="flex justify-around items-center"><button id="nav-home" class="flex flex-col items-center text-blue-600 font-semibold"><svg class="w-7 h-7" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path></svg>Home</button><button id="nav-games" class="flex flex-col items-center text-gray-500"><svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Games</button><button id="nav-quiz" class="flex flex-col items-center text-gray-500"><svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Quiz</button><button id="nav-achievements" class="flex flex-col items-center text-gray-500"><svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Achievements</button><button class="nav-profile-btn flex flex-col items-center text-gray-500"><svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>Profile</button></div></footer>
+    </div>
+    
+    <!-- Teacher Dashboard Screen (Initially Hidden) -->
+    <div id="teacher-dashboard-screen" class="teacher-dashboard-bg w-full min-h-screen flex flex-col text-white hidden">
+        <div class="flex-grow p-6">
+            <header class="flex items-center justify-between w-full mb-8">
+                <h1 class="text-2xl font-bold">Dashboard</h1>
+                <button class="p-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.096 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg></button>
+            </header>
+            <main>
+                <section class="flex items-center justify-between mb-8">
+                    <div>
+                        <h2 id="teacher-greeting" class="text-3xl font-bold">Hello, Mr. Sharma.</h2>
+                        <p id="teacher-school" class="text-white/80">Sunrise Valley School</p>
+                    </div>
+                    <img src="https://placehold.co/64x64/FFFFFF/4A4A4A?text=S" alt="Teacher Avatar" class="w-16 h-16 rounded-full border-2 border-white">
+                </section>
+                <section class="grid grid-cols-3 gap-4 mb-8">
+                    <button id="total-students-card" class="bg-orange-400/80 p-4 rounded-xl text-center"><p class="text-3xl font-bold">125</p><p class="text-sm">Total Students</p></button>
+                    <div class="bg-blue-400/80 p-4 rounded-xl text-center"><p class="text-3xl font-bold">88%</p><p class="text-sm">Avg Score</p></div>
+                    <div class="bg-green-400/80 p-4 rounded-xl text-center"><p class="text-3xl font-bold">12</p><p class="text-sm">Pending Assignments</p></div>
+                </section>
+                <section>
+                    <h3 class="text-xl font-bold mb-4">Recent Activity</h3>
+                    <div class="space-y-3">
+                        <div class="bg-white/20 p-3 rounded-lg flex items-center justify-between"><div class="flex items-center gap-3"><img src="https://placehold.co/32x32/FDEEDC/4A4A4A?text=R" class="w-8 h-8 rounded-full"><div><p class="font-semibold">Riya Singh completed Solar System Quiz</p><p class="text-xs text-white/70">13:20 XS</p></div></div><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-300" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></div>
+                        <div class="bg-white/20 p-3 rounded-lg flex items-center justify-between"><div class="flex items-center gap-3"><img src="https://placehold.co/32x32/FDEEDC/4A4A4A?text=A" class="w-8 h-8 rounded-full"><div><p class="font-semibold">Arjun Reddy submitted assignment</p><p class="text-xs text-white/70">12:10 XS</p></div></div><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-purple-300" viewBox="0 0 20 20" fill="currentColor"><path d="M4 3a2 2 0 100 4h12a2 2 0 100-4H4z" /><path fill-rule="evenodd" d="M3 8h14v7a2 2 0 01-2 2H5a2 2 0 01-2-2V8zm5 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" clip-rule="evenodd" /></svg></div>
+                        <div class="bg-white/20 p-3 rounded-lg flex items-center justify-between"><div class="flex items-center gap-3"><img src="https://placehold.co/32x32/FDEEDC/4A4A4A?text=A" class="w-8 h-8 rounded-full"><div><p class="font-semibold">Arjun Reddy submitted Science Project</p><p class="text-xs text-white/70">12:10 XS</p></div></div><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-purple-300" viewBox="0 0 20 20" fill="currentColor"><path d="M4 3a2 2 0 100 4h12a2 2 0 100-4H4z" /><path fill-rule="evenodd" d="M3 8h14v7a2 2 0 01-2 2H5a2 2 0 01-2-2V8zm5 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" clip-rule="evenodd" /></svg></div>
+                        <div class="bg-white/20 p-3 rounded-lg flex items-center justify-between"><div class="flex items-center gap-3"><img src="https://placehold.co/32x32/FDEEDC/4A4A4A?text=P" class="w-8 h-8 rounded-full"><div><p class="font-semibold">Priya Kumari started Fractions</p><p class="text-xs text-white/70">E:4 S:1/15</p></div></div><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-300" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" /></svg></div>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <!-- Teacher Bottom Nav -->
+        <footer class="bottom-nav w-full sticky bottom-0 p-2 rounded-t-2xl" style="background: rgba(0,0,0,0.2); backdrop-filter: blur(10px);">
+            <div class="flex justify-around items-center text-white">
+                <button id="teacher-nav-home" class="flex flex-col items-center text-white font-semibold">
+                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path></svg>
+                    <span class="text-xs">Home</span>
+                </button>
+                <button id="teacher-nav-track" class="flex flex-col items-center text-white/70 hover:text-white">
+                     <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                    <span class="text-xs">Track</span>
+                </button>
+                <button id="teacher-nav-assign" class="flex flex-col items-center text-white/70 hover:text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-xs">Assign Task</span>
+                </button>
+                <button class="nav-profile-btn flex flex-col items-center text-white/70 hover:text-white">
+                    <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    <span class="text-xs">Profile</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Student Management Screen (Initially Hidden) -->
+    <div id="student-management-screen" class="achievements-bg w-full min-h-screen p-6 flex-col text-slate-800 hidden">
+        <header class="flex items-center justify-between w-full mb-6">
+            <button id="back-to-teacher-dashboard-btn" class="p-2 rounded-full hover:bg-black/10"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button>
+            <h1 class="text-xl font-bold text-center flex-grow">Class/Student Management</h1>
+            <button class="p-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg></button>
+        </header>
+        <main class="flex-grow w-full">
+            <div class="flex items-center justify-center bg-gray-200 p-1 rounded-full mb-6">
+                <button class="w-1/2 py-2 text-center rounded-full bg-yellow-300 font-semibold shadow">By Class</button>
+                <button class="w-1/2 py-2 text-center rounded-full text-gray-600">By Subject</button>
+            </div>
+            <div id="student-list" class="space-y-3">
+                <!-- Student list will be injected by JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Student Report Screen (Initially Hidden) -->
+    <div id="student-report-screen" class="achievements-bg w-full min-h-screen p-6 flex-col text-slate-800 hidden">
+        <header class="flex items-center justify-between w-full mb-6">
+             <button id="back-to-student-management-btn" class="p-2 rounded-full hover:bg-black/10"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button>
+            <h1 class="text-xl font-bold text-center flex-grow">Student Report</h1>
+            <button class="p-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg></button>
+        </header>
+        <main class="flex-grow w-full">
+            <section class="bg-white p-4 rounded-xl shadow-md mb-6 flex items-center gap-4">
+                <div class="relative">
+                    <img src="https://placehold.co/64x64/FDEEDC/4A4A4A?text=R" class="w-16 h-16 rounded-full">
+                    <div class="absolute -bottom-2 -right-2 bg-yellow-400 text-white text-xs font-bold px-2 py-1 rounded-full flex items-center gap-1">
+                        <span>⭐</span> Level 3
+                    </div>
+                </div>
+                <div>
+                    <h2 id="report-student-name" class="font-bold text-lg">Riya Singh</h2>
+                    <p id="report-student-xp" class="text-sm text-gray-500">2500/5000 XP</p>
+                </div>
+            </section>
+            <section class="bg-white p-4 rounded-xl shadow-md mb-6">
+                <h3 class="font-bold mb-4">Accuracy by Subject</h3>
+                <div class="flex items-end justify-around h-32">
+                    <div class="text-center w-1/4"><div class="bg-blue-400 mx-auto" style="height: 72%; width: 20px;"></div><p class="text-xs mt-1">Science</p></div>
+                    <div class="text-center w-1/4"><div class="bg-orange-400 mx-auto" style="height: 88%; width: 20px;"></div><p class="text-xs mt-1">Math</p></div>
+                    <div class="text-center w-1/4"><div class="bg-red-400 mx-auto" style="height: 95%; width: 20px;"></div><p class="text-xs mt-1">English</p></div>
+                     <div class="w-1/4">
+                        <div class="donut-chart w-24 h-24 rounded-full flex items-center justify-center mx-auto">
+                            <div class="bg-white w-16 h-16 rounded-full"></div>
+                        </div>
+                         <p class="text-center text-xs mt-1">Fractions Puzzle</p>
+                    </div>
+                </div>
+            </section>
+            <section class="bg-white p-4 rounded-xl shadow-md mb-6">
+                <h3 class="font-bold mb-2">Time Spent per Games</h3>
+                <div class="flex justify-between items-center text-center">
+                    <div><p class="text-3xl">🏆</p><p class="text-xs">Unlocked</p></div>
+                    <div><p class="text-3xl">⭐</p><p class="text-xs">Unlocked</p></div>
+                    <div><p class="text-3xl">🔮</p><p class="text-xs">Logic Puzzle</p></div>
+                    <div><p class="text-3xl">🧠</p><p class="text-xs">High Point</p></div>
+                    <div class="text-gray-400"><p class="text-3xl">🔒</p><p class="text-xs">Cell Wall</p></div>
+                    <p class="font-semibold">7/15<br>Unlocked</p>
+                </div>
+            </section>
+             <section class="bg-white p-4 rounded-xl shadow-md mb-6">
+                <h3 class="font-bold mb-2">Weak Areas</h3>
+                <ul class="list-disc list-inside text-sm text-gray-600">
+                    <li>Fractions: Division & Word Problems</li>
+                    <li>Chemistry: Balancing Equations; Biology: Cell Respiration</li>
+                </ul>
+            </section>
+            <button class="w-full bg-blue-500 text-white font-bold py-4 rounded-full shadow-lg">Export Report (PDF)</button>
+        </main>
+    </div>
+
+    <!-- Analytics Screen (Initially Hidden) -->
+     <div id="analytics-screen" class="achievements-bg w-full min-h-screen p-6 flex-col text-slate-800 hidden">
+        <header class="flex items-center justify-between w-full mb-6">
+             <button id="back-to-teacher-dashboard-btn-2" class="p-2 rounded-full hover:bg-black/10"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button>
+            <h1 class="text-xl font-bold text-center flex-grow">Analytics</h1>
+            <button class="p-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></button>
+        </header>
+        <main class="flex-grow w-full">
+            <div class="bg-white p-4 rounded-xl shadow-md mb-6">
+                <h2 class="font-bold mb-4">Class Performance</h2>
+                <div class="flex gap-8">
+                    <div class="flex-1 space-y-2 text-xs text-gray-500">
+                        <p>80%</p><p>9%</p><p>4%</p><p>1%</p><p>0</p>
+                    </div>
+                    <div class="w-full space-y-2">
+                        <div class="w-full bg-gray-200 rounded-full h-4"><div class="bg-blue-500 h-4 rounded-full" style="width: 13%"></div></div>
+                        <div class="w-full bg-gray-200 rounded-full h-4"><div class="bg-green-500 h-4 rounded-full" style="width: 19%"></div></div>
+                        <div class="w-full bg-gray-200 rounded-full h-4"><div class="bg-orange-500 h-4 rounded-full" style="width: 81%"></div></div>
+                        <div class="w-full bg-gray-200 rounded-full h-4"><div class="bg-red-500 h-4 rounded-full" style="width: 4%"></div></div>
+                        <p class="text-center text-sm font-semibold mt-2">Math</p>
+                    </div>
+                    <div class="w-full flex justify-around items-end">
+                        <div class="w-6 bg-orange-400" style="height: 82%;"></div>
+                        <div class="w-6 bg-blue-400" style="height: 87%;"></div>
+                         <p class="absolute bottom-4 translate-x-12 text-center text-sm font-semibold mt-2">Math</p>
+                    </div>
+                     <div class="w-full flex justify-around items-end">
+                        <div class="w-6 bg-blue-500" style="height: 96%;"></div>
+                        <div class="w-6 bg-red-500" style="height: 82%;"></div>
+                         <p class="absolute bottom-4 translate-x-36 text-center text-sm font-semibold mt-2">English</p>
+                    </div>
+                </div>
+            </div>
+             <div class="bg-white p-4 rounded-xl shadow-md mb-6">
+                <h2 class="font-bold mb-4">Participation Rate</h2>
+                <div class="h-48 relative">
+                    <svg class="absolute w-full h-full" preserveAspectRatio="none"><path d="M10,89 C40,85 80,95 120,60 S200,10 240,25 S320,80 360,70" stroke="#4ade80" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/></svg>
+                </div>
+            </div>
+             <div class="bg-white p-4 rounded-xl shadow-md">
+                <h2 class="font-bold mb-4">Top 5 Students</h2>
+                <table class="w-full text-left">
+                    <thead><tr><th class="font-normal text-gray-500">Rank</th><th class="font-normal text-gray-500">Name</th><th class="font-normal text-gray-500">XP</th></tr></thead>
+                    <tbody>
+                        <tr><td class="py-2"><img src="https://placehold.co/24x24/FDEEDC/4A4A4A?text=A" class="rounded-full"></td><td>Arjun</td><td>2800XP</td></tr>
+                        <tr><td class="py-2"><img src="https://placehold.co/24x24/FDEEDC/4A4A4A?text=P" class="rounded-full"></td><td>Priya</td><td>2800XP</td></tr>
+                        <tr><td class="py-2"><img src="https://placehold.co/24x24/FDEEDC/4A4A4A?text=R" class="rounded-full"></td><td>Riya Singh</td><td>2800XP</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+
+    <!-- Play Game Screen (Initially Hidden) -->
+    <div id="play-game-screen" class="games-library-bg w-full min-h-screen p-6 flex-col text-slate-800 hidden">
+         <header class="flex items-center w-full mb-6"><button id="back-to-dashboard-btn-4" class="p-2 rounded-full hover:bg-black/10"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button><h1 class="text-2xl font-bold text-center flex-grow">Memory Game</h1></header>
+         <main class="flex-grow flex flex-col items-center justify-center">
+            <p class="mb-4">Match the chemical elements!</p>
+            <div id="memory-game-board" class="grid grid-cols-4 gap-4 w-full max-w-sm aspect-square">
+                <!-- Game cards will be injected here by JS -->
+            </div>
+            <button id="restart-game-btn" class="mt-8 bg-green-500 text-white font-bold py-3 px-8 rounded-full shadow-lg text-lg hidden">Play Again!</button>
+         </main>
+    </div>
+
+    <!-- Games Library Screen (Initially Hidden) -->
+    <div id="games-library-screen" class="games-library-bg w-full min-h-screen p-6 flex-col text-slate-800 hidden">
+        <header class="flex items-center w-full mb-6"><button id="back-to-dashboard-btn" class="p-2 rounded-full hover:bg-black/10"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button><h1 class="text-2xl font-bold text-center flex-grow">Games Library</h1></header>
+        <div class="flex justify-center gap-4 mb-6"><button class="bg-white/50 px-6 py-2 rounded-full">Math</button><button class="bg-green-400 text-white px-6 py-2 rounded-full shadow-lg">Science</button></div>
+        <main class="grid grid-cols-3 gap-4"><!-- Game cards are dynamically inserted here --></main>
+    </div>
+
+    <!-- Achievements Screen (Initially Hidden) -->
+    <div id="achievements-screen" class="achievements-bg w-full min-h-screen p-6 flex-col text-slate-800 hidden">
+        <header class="flex items-center justify-between w-full mb-6"><button id="back-to-dashboard-btn-2" class="p-2 rounded-full hover:bg-black/10"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button><h1 class="text-2xl font-bold text-center flex-grow">Achievements</h1><div class="relative p-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg><span class="absolute top-1 right-1 block h-2 w-2 rounded-full bg-red-500"></span></div></header>
+        <main class="flex-grow">
+            <section class="bg-white rounded-xl shadow p-4 mb-6"><div class="flex items-center mb-2"><img src="https://placehold.co/40x40/FDEEDC/4A4A4A?text=R" alt="User Avatar" class="w-10 h-10 rounded-full"><div class="ml-3"><h2 class="font-bold">Level 3 Explorer</h2><p class="text-sm text-gray-500">2500/5000 XP</p></div></div><div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-green-500 h-2.5 rounded-full" style="width: 50%"></div></div></section>
+            <section class="grid grid-cols-3 gap-4 mb-6"><div class="bg-yellow-300 p-3 rounded-xl text-center shadow-md"><div class="text-3xl">⭐</div><h3 class="font-bold text-sm">Master Quizzer</h3><p class="text-xs">Unlock: 5 Quizzes</p></div><div class="bg-purple-300 p-3 rounded-xl text-center shadow-md"><div class="text-3xl">🏆</div><h3 class="font-bold text-sm">Logic Puzzle Master</h3><p class="text-xs">Unlock: 5 Quizzes</p></div><div class="bg-blue-300 p-3 rounded-xl text-center shadow-md"><div class="text-3xl">🧠</div><h3 class="font-bold text-sm">Logic Puzzle Master</h3><p class="text-xs">Unlock: 5 Quizzes</p></div><div class="bg-gray-200 p-3 rounded-xl text-center text-gray-500"><div class="text-3xl">⭐</div><h3 class="font-bold text-sm">Unlocked</h3><p class="text-xs">Unlock: 5 Quizzes</p></div><div class="bg-gray-200 p-3 rounded-xl text-center text-gray-500"><div class="text-3xl">🔒</div><h3 class="font-bold text-sm">Solve Solve Puzzler</h3><p class="text-xs">Unlock: 100 Puzzles</p></div><div class="bg-gray-200 p-3 rounded-xl text-center text-gray-500"><div class="text-3xl">🔒</div><h3 class="font-bold text-sm">Cell Wall</h3><p class="text-xs">Unlock: 1000 Puzzles</p></div></section>
+            <section><h2 class="text-xl font-bold mb-3">Leaderboard</h2><div class="space-y-2"><div class="bg-white p-3 rounded-lg flex items-center justify-between"><div class="flex items-center"><span class="font-bold mr-4">1</span><span>Arjun</span></div><span class="font-semibold text-gray-600">3200XP</span></div><div class="bg-white p-3 rounded-lg flex items-center justify-between"><div class="flex items-center"><span class="font-bold mr-4">2</span><span>Priya</span></div><span class="font-semibold text-gray-600">2800XP</span></div><div class="bg-blue-100 p-3 rounded-lg flex items-center justify-between border border-blue-400"><div class="flex items-center"><span class="font-bold mr-4">3</span><span>You (Riya)</span></div><span class="font-semibold text-blue-600">2500XP</span></div><div class="bg-white p-3 rounded-lg flex items-center justify-between"><div class="flex items-center"><span class="font-bold mr-4">4</span><span>Mani Seth</span></div><span class="font-semibold text-gray-600">2500XP</span></div></div></section>
+        </main>
+        <footer class="bottom-nav w-full sticky bottom-0 p-2 rounded-t-2xl shadow-t-lg"><div class="flex justify-around items-center"><button id="nav-home-2" class="flex flex-col items-center text-gray-500"><svg class="w-7 h-7" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path></svg>Home</button><button id="nav-games-2" class="flex flex-col items-center text-gray-500"><svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Games</button><button id="nav-quiz-2" class="flex flex-col items-center text-gray-500"><svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Quiz</button><button id="nav-achievements-2" class="flex flex-col items-center text-blue-600 font-semibold"><svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Achievements</button><button class="nav-profile-btn flex flex-col items-center text-gray-500"><svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>Profile</button></div></footer>
+    </div>
+
+    <!-- Quiz Screen (Initially Hidden) -->
+    <div id="quiz-screen" class="achievements-bg w-full min-h-screen p-6 flex-col text-slate-800 hidden">
+        <header class="flex items-center justify-between w-full mb-4">
+            <button id="back-to-library-btn" class="p-2 rounded-full hover:bg-black/10"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button>
+            <div class="text-sm font-bold">Q3 of 10</div>
+            <div class="flex items-center gap-1 text-sm text-gray-500"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span>04:45</span></div>
+        </header>
+        <section class="space-y-2 mb-8"><div class="flex items-center gap-2 text-sm"><span class="w-10">XP</span><div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-blue-400 h-2.5 rounded-full" style="width: 45%"></div></div></div><div class="flex items-center gap-2 text-sm"><span class="w-10">XP</span><div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-green-400 h-2.5 rounded-full" style="width: 80%"></div></div></div></section>
+        <main class="flex-grow flex flex-col items-center">
+            <div class="bg-white rounded-2xl shadow-lg p-6 w-full max-w-md"><h2 class="text-2xl font-bold text-center mb-6">What is the powerhouse of the cell?</h2><div id="quiz-options" class="space-y-4"><button class="quiz-option-btn w-full text-left p-4 rounded-full text-white font-bold text-lg bg-gradient-to-r from-purple-500 to-orange-400 flex items-center justify-between" data-answer="Nucleus"><span>Nucleus</span><span class="status-icon"></span></button><button class="quiz-option-btn w-full text-left p-4 rounded-full text-white font-bold text-lg bg-gradient-to-r from-blue-500 to-cyan-400 flex items-center justify-between" data-answer="Mitochondria"><span>Mitochondria</span><span class="status-icon"></span></button><button class="quiz-option-btn w-full text-left p-4 rounded-full text-white font-bold text-lg bg-gradient-to-r from-green-500 to-teal-400 flex items-center justify-between" data-answer="Cell Wall"><span>Cell Wall</span><span class="status-icon"></span></button></div></div>
+            <button id="next-question-btn" class="mt-8 bg-gradient-to-r from-cyan-400 to-blue-500 text-white font-bold py-4 px-16 rounded-full shadow-lg text-xl invisible">NEXT</button>
+        </main>
+    </div>
+
+    <!-- Student Profile Screen (Initially Hidden) -->
+    <div id="profile-screen" class="achievements-bg w-full min-h-screen flex-col text-slate-800 hidden">
+        <div class="p-6 flex flex-col w-full h-full">
+            <header class="flex items-center justify-between w-full mb-6">
+                <button id="back-to-dashboard-btn-3" class="p-2 rounded-full hover:bg-black/10"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button>
+                <h1 class="text-2xl font-bold text-center flex-grow">Profile</h1>
+                <button class="p-2 rounded-full hover:bg-black/10"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.096 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg></button>
+            </header>
+            <main id="profile-content" class="flex-grow">
+                <section class="bg-white rounded-xl shadow p-4 mb-6 flex flex-col items-center text-center">
+                    <img src="https://placehold.co/80x80/FDEEDC/4A4A4A?text=R" alt="User Avatar" class="w-20 h-20 rounded-full border-4 border-white -mt-10 mb-2">
+                    <h2 id="profile-name" class="text-2xl font-bold">Riya</h2>
+                    <p id="profile-role" class="text-sm text-gray-500 font-semibold capitalize">Student</p>
+                    <p id="profile-xp" class="text-lg font-bold text-green-500">2500 XP</p>
+                </section>
+                <section class="grid grid-cols-3 gap-4 mb-6 text-center">
+                    <div class="bg-white rounded-xl shadow p-3"><p class="text-2xl font-bold">12</p><p class="text-xs text-gray-500">Quizzes Taken</p></div>
+                    <div class="bg-white rounded-xl shadow p-3"><p class="text-2xl font-bold">85%</p><p class="text-xs text-gray-500">Avg. Score</p></div>
+                    <div class="bg-white rounded-xl shadow p-3"><p class="text-2xl font-bold">15h</p><p class="text-xs text-gray-500">Time Spent</p></div>
+                </section>
+                <section class="bg-white rounded-xl shadow p-4 mb-6">
+                    <h3 class="font-bold mb-3 text-lg">My Details</h3>
+                    <ul id="profile-details-list" class="text-sm space-y-2 text-slate-700"></ul>
+                </section>
+            </main>
+            <footer class="bottom-nav w-full sticky bottom-0 p-2 rounded-t-2xl shadow-t-lg"><div class="flex justify-around items-center"><button id="nav-home-3" class="flex flex-col items-center text-gray-500"><svg class="w-7 h-7" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path></svg>Home</button><button id="nav-games-3" class="flex flex-col items-center text-gray-500"><svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Games</button><button id="nav-quiz-3" class="flex flex-col items-center text-gray-500"><svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Quiz</button><button id="nav-achievements-3" class="flex flex-col items-center text-gray-500"><svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Achievements</button><button class="nav-profile-btn flex flex-col items-center text-blue-600 font-semibold"><svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>Profile</button></div></footer>
+        </div>
+    </div>
+
+    <!-- Teacher Profile Screen (Initially Hidden) -->
+    <div id="teacher-profile-screen" class="teacher-dashboard-bg w-full min-h-screen flex-col text-white hidden">
+        <div class="p-6 flex flex-col w-full h-full">
+            <header class="flex items-center justify-between w-full mb-6">
+                <button id="back-to-dashboard-btn-5" class="p-2 rounded-full hover:bg-black/10"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button>
+                <h1 class="text-2xl font-bold text-center flex-grow">My Profile</h1>
+                <button class="p-2 rounded-full hover:bg-black/10"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.096 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg></button>
+            </header>
+            <main class="flex-grow">
+                <section class="flex flex-col items-center text-center mb-8">
+                    <img src="https://placehold.co/80x80/FFFFFF/4A4A4A?text=S" alt="Teacher Avatar" class="w-20 h-20 rounded-full border-4 border-white mb-2">
+                    <h2 id="teacher-profile-name" class="text-2xl font-bold">Mr. Sharma</h2>
+                    <p id="teacher-profile-school" class="text-sm text-white/80">Sunrise Valley School</p>
+                </section>
+                <section class="grid grid-cols-3 gap-4 mb-6 text-center">
+                    <div class="bg-white/20 rounded-xl p-3"><p class="text-2xl font-bold">4</p><p class="text-xs">Classes</p></div>
+                    <div class="bg-white/20 rounded-xl p-3"><p class="text-2xl font-bold">125</p><p class="text-xs">Students</p></div>
+                    <div class="bg-white/20 rounded-xl p-3"><p class="text-2xl font-bold">22</p><p class="text-xs">Assignments</p></div>
+                </section>
+                <section class="bg-white/20 rounded-xl p-4">
+                    <h3 class="font-bold mb-3 text-lg">My Details</h3>
+                    <ul id="teacher-profile-details-list" class="text-sm space-y-2"></ul>
+                </section>
+            </main>
+            <!-- Teacher Bottom Nav -->
+            <footer class="bottom-nav w-full sticky bottom-0 p-2 rounded-t-2xl" style="background: rgba(0,0,0,0.2); backdrop-filter: blur(10px);">
+                 <div class="flex justify-around items-center text-white">
+                    <button id="teacher-nav-home-2" class="flex flex-col items-center text-white/70 hover:text-white">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path></svg>
+                        <span class="text-xs">Home</span>
+                    </button>
+                    <button id="teacher-nav-track-2" class="flex flex-col items-center text-white/70 hover:text-white">
+                         <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                        <span class="text-xs">Track</span>
+                    </button>
+                    <button id="teacher-nav-assign-2" class="flex flex-col items-center text-white/70 hover:text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span class="text-xs">Assign Task</span>
+                    </button>
+                    <button class="nav-profile-btn flex flex-col items-center text-white font-semibold">
+                        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                        <span class="text-xs">Profile</span>
+                    </button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Screen elements
+            const landingScreen = document.getElementById('landing-screen');
+            const dashboardScreen = document.getElementById('dashboard-screen');
+            const teacherDashboardScreen = document.getElementById('teacher-dashboard-screen');
+            const gamesLibraryScreen = document.getElementById('games-library-screen');
+            const achievementsScreen = document.getElementById('achievements-screen');
+            const quizScreen = document.getElementById('quiz-screen');
+            const profileScreen = document.getElementById('profile-screen');
+            const teacherProfileScreen = document.getElementById('teacher-profile-screen');
+            const playGameScreen = document.getElementById('play-game-screen');
+            const studentManagementScreen = document.getElementById('student-management-screen');
+            const analyticsScreen = document.getElementById('analytics-screen');
+            const studentReportScreen = document.getElementById('student-report-screen');
+
+            // All screens in an array for easy iteration
+            const allScreens = [landingScreen, dashboardScreen, teacherDashboardScreen, gamesLibraryScreen, achievementsScreen, quizScreen, profileScreen, teacherProfileScreen, playGameScreen, studentManagementScreen, analyticsScreen, studentReportScreen];
+            
+            // General elements
+            const body = document.querySelector('body');
+            const defaultLanguage = 'ENGLISH';
+            let userProfileData = {};
+
+            function showScreen(screenToShow) {
+                allScreens.forEach(screen => { screen.style.display = 'none'; });
+                screenToShow.style.display = 'flex';
+            }
+
+            // --- Landing Screen Logic ---
+            const langButtons = document.querySelectorAll('.btn-lang');
+            const getStartedBtn = document.querySelector('.btn-get-started');
+            function setSelectedLanguage(language) { localStorage.setItem('selectedLanguage', language); langButtons.forEach(button => { button.classList.toggle('active', button.textContent.trim() === language); }); }
+            langButtons.forEach(button => { button.addEventListener('click', () => { setSelectedLanguage(button.textContent.trim()); }); });
+            const savedLanguage = localStorage.getItem('selectedLanguage');
+            setSelectedLanguage(savedLanguage || defaultLanguage);
+
+            // --- Onboarding Logic ---
+            getStartedBtn.addEventListener('click', () => {
+                userProfileData = {}; 
+                const selectedLanguage = localStorage.getItem('selectedLanguage') || defaultLanguage;
+                const overlay = document.createElement('div');
+                overlay.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 transition-opacity duration-300 opacity-0';
+                const messageBox = document.createElement('div');
+                messageBox.className = 'bg-white p-8 rounded-lg shadow-xl text-center transform scale-95 transition-transform duration-300 w-full max-w-sm';
+                overlay.appendChild(messageBox);
+                body.appendChild(overlay);
+                const studentQuestions = [ { id: 'student-name', label: "What's your name?", type: 'text', placeholder: 'e.g., Priya' }, { id: 'student-grade', label: 'Which grade are you in?', type: 'select', options: ['6th', '7th', '8th', '9th', '10th'] }, { id: 'student-subject', label: "What's your favorite subject?", type: 'text', placeholder: 'e.g., Science' }];
+                const teacherQuestions = [ { id: 'teacher-name', label: "What's your full name?", type: 'text', placeholder: 'e.g., Mr. Sharma' }, { id: 'teacher-school', label: 'What is your school name?', type: 'text', placeholder: 'e.g., Sunrise Valley School'}, { id: 'teacher-subject', label: 'What subject do you teach?', type: 'text', placeholder: 'e.g., Physics' }, { id: 'teacher-experience', label: 'Years of teaching experience?', type: 'number', placeholder: 'e.g., 5' }];
+                let currentRole = ''; let currentQuestionIndex = 0;
+                function showRoleSelection() { messageBox.innerHTML = `<h3 class="text-2xl font-bold mb-4 text-slate-800">Choose Your Role</h3><p class="text-slate-600 mb-6">How will you be using the explorer today?</p><div class="flex flex-col gap-4"><button id="student-btn" class="bg-blue-500 text-white py-3 px-6 rounded-lg hover:bg-blue-600 transition-colors text-lg">I'm a Student</button><button id="teacher-btn" class="bg-purple-500 text-white py-3 px-6 rounded-lg hover:bg-purple-600 transition-colors text-lg">I'm a Teacher</button></div><button id="close-modal" class="mt-8 text-sm text-gray-500 hover:text-gray-700">Cancel</button>`; }
+                function renderQuestion() { const questions = currentRole === 'Student' ? studentQuestions : teacherQuestions; const question = questions[currentQuestionIndex]; let inputHtml = ''; if (question.type === 'text' || question.type === 'number') { inputHtml = `<input id="${question.id}" type="${question.type}" placeholder="${question.placeholder}" class="mt-2 w-full p-2 border rounded-md text-center">`; } else if (question.type === 'select') { const optionsHtml = question.options.map(opt => `<option value="${opt}">${opt}</option>`).join(''); inputHtml = `<select id="${question.id}" class="mt-2 w-full p-2 border rounded-md text-center">${optionsHtml}</select>`; } messageBox.innerHTML = `<h3 class="text-xl font-bold mb-4 text-slate-800">${question.label}</h3><div class="w-full">${inputHtml}</div><div class="flex justify-between mt-6"><button id="back-btn" class="py-2 px-6 rounded-lg text-gray-600 hover:bg-gray-200 transition-colors ${currentQuestionIndex === 0 ? 'invisible' : ''}">Back</button><button id="next-btn" class="py-2 px-6 rounded-lg bg-green-500 text-white hover:bg-green-600 transition-colors">${currentQuestionIndex === questions.length - 1 ? 'Finish' : 'Next'}</button></div>`; }
+                function saveCurrentAnswer() { const questions = currentRole === 'Student' ? studentQuestions : teacherQuestions; const question = questions[currentQuestionIndex]; const inputElement = messageBox.querySelector(`#${question.id}`); if (inputElement) userProfileData[question.label] = inputElement.value; }
+                function finishOnboarding() { 
+                    let userName = userProfileData["What's your name?"] || userProfileData["What's your full name?"] || 'User'; 
+                    userProfileData['Role'] = currentRole; 
+                    messageBox.innerHTML = `<h3 class="text-2xl font-bold mb-4 text-slate-800">All Set!</h3><p class="text-lg text-slate-600">Loading the ${currentRole} dashboard in ${selectedLanguage}.</p><div class="mt-6 animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-slate-900 mx-auto"></div>`; 
+                    setTimeout(() => { 
+                        closeModal(); 
+                        if (currentRole === 'Teacher') {
+                            renderTeacherDashboard();
+                            showScreen(teacherDashboardScreen);
+                        } else {
+                            document.getElementById('user-greeting').textContent = `Hi, ${userName}!`;
+                            showScreen(dashboardScreen); 
+                        }
+                    }, 2000); 
+                }
+                function closeModal() { overlay.classList.remove('opacity-100'); setTimeout(() => { if (body.contains(overlay)) body.removeChild(overlay); }, 300); }
+                messageBox.addEventListener('click', (e) => { const targetId = e.target.id; if (!targetId) return; switch (targetId) { case 'student-btn': currentRole = 'Student'; currentQuestionIndex = 0; renderQuestion(); break; case 'teacher-btn': currentRole = 'Teacher'; currentQuestionIndex = 0; renderQuestion(); break; case 'next-btn': saveCurrentAnswer(); const questions = currentRole === 'Student' ? studentQuestions : teacherQuestions; if (currentQuestionIndex < questions.length - 1) { currentQuestionIndex++; renderQuestion(); } else { finishOnboarding(); } break; case 'back-btn': if (currentQuestionIndex > 0) { currentQuestionIndex--; renderQuestion(); } break; case 'close-modal': closeModal(); break; } });
+                setTimeout(() => { overlay.classList.add('opacity-100'); messageBox.classList.remove('scale-95'); }, 10);
+                showRoleSelection();
+            });
+
+            // --- Dashboard Logic & Profile Modal ---
+            document.getElementById('dashboard-header').addEventListener('click', () => {
+                const overlay = document.createElement('div');
+                overlay.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 transition-opacity duration-300 opacity-0';
+                const profileBox = document.createElement('div');
+                profileBox.className = 'bg-white p-8 rounded-lg shadow-xl text-center transform scale-95 transition-transform duration-300 w-full max-w-sm';
+                let profileHtml = `<h3 class="text-2xl font-bold mb-6 text-slate-800">Your Profile</h3><ul class="text-left space-y-2 text-slate-700">`;
+                for(const [key, value] of Object.entries(userProfileData)) { profileHtml += `<li class="border-b pb-1"><strong>${key}:</strong> ${value}</li>`; }
+                profileHtml += `</ul><button id="close-profile-modal" class="mt-8 bg-gray-500 text-white py-2 px-6 rounded-lg hover:bg-gray-600 transition-colors">Close</button>`;
+                profileBox.innerHTML = profileHtml;
+                overlay.appendChild(profileBox); body.appendChild(overlay);
+                setTimeout(() => { overlay.classList.add('opacity-100'); profileBox.classList.remove('scale-95'); }, 10);
+                overlay.addEventListener('click', (e) => { if (e.target.id === 'close-profile-modal' || e.target === overlay) { overlay.classList.remove('opacity-100'); setTimeout(() => { if (body.contains(overlay)) body.removeChild(overlay); }, 300); } });
+            });
+             // --- Teacher Dashboard Logic ---
+            function renderTeacherDashboard() {
+                const teacherGreeting = document.getElementById('teacher-greeting');
+                const teacherSchool = document.getElementById('teacher-school');
+                teacherGreeting.textContent = `Hello, ${userProfileData["What's your full name?"] || 'Teacher'}.`;
+                teacherSchool.textContent = userProfileData["What is your school name?"] || 'Your School';
+            }
+            
+            // --- Student Management Logic ---
+            const studentListContainer = document.getElementById('student-list');
+            const mockStudents = [
+                { name: 'Riya Singh', xp: '1500 XP', status: 'Just now', avatar: 'R', color: 'bg-white' },
+                { name: 'Riya Singh', xp: '1500 XP', status: '2 hours ago', avatar: 'R', color: 'bg-blue-200' },
+                { name: 'Riya Singh', xp: '1500 XP', status: '1st Active', avatar: 'R', color: 'bg-yellow-200' },
+                { name: 'Arjun Reddy', xp: '1500 XP', status: '2 hours ago', avatar: 'A', color: 'bg-gray-200' },
+                { name: 'Arjun Reddy', xp: '1500 XP', status: '2 hours ago', avatar: 'A', color: 'bg-green-200' },
+                { name: 'Priya Priya', xp: '1500 XP', status: '2 hours ago', avatar: 'P', color: 'bg-blue-200' },
+            ];
+
+            function renderStudentList() {
+                studentListContainer.innerHTML = mockStudents.map(student => `
+                    <button data-student-name="${student.name}" class="student-item-btn w-full text-left ${student.color} p-3 rounded-lg flex items-center justify-between shadow">
+                        <div class="flex items-center gap-3">
+                            <img src="https://placehold.co/40x40/FDEEDC/4A4A4A?text=${student.avatar}" class="w-10 h-10 rounded-full">
+                            <div>
+                                <p class="font-bold">${student.name}</p>
+                                <p class="text-xs text-gray-600">${student.xp}</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                             <p class="text-xs text-gray-500">${student.status}</p>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 inline-block" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" /></svg>
+                        </div>
+                    </button>
+                `).join('');
+            }
+            studentListContainer.addEventListener('click', (e) => {
+                const studentBtn = e.target.closest('.student-item-btn');
+                if (studentBtn) {
+                    const studentName = studentBtn.dataset.studentName;
+                    // For now, we only have data for Riya Singh
+                    if (studentName === "Riya Singh") {
+                         showScreen(studentReportScreen);
+                    } else {
+                        alert(`Report for ${studentName} is not available yet.`);
+                    }
+                }
+            });
+            
+            // --- Memory Game Logic ---
+            const gameBoard = document.getElementById('memory-game-board');
+            const restartBtn = document.getElementById('restart-game-btn');
+            const gameItems = [ { name: 'H', id: 'Hydrogen' }, { name: 'He', id: 'Helium' }, { name: 'Li', id: 'Lithium' }, { name: 'Be', id: 'Beryllium' }, { name: 'B', id: 'Boron' }, { name: 'C', id: 'Carbon' }, { name: 'N', id: 'Nitrogen' }, { name: 'O', id: 'Oxygen' }];
+            let firstCard = null; let secondCard = null; let lockBoard = false;
+            function createGameBoard() {
+                gameBoard.innerHTML = '';
+                restartBtn.classList.add('hidden');
+                let cardPairs = [...gameItems, ...gameItems];
+                cardPairs.sort(() => 0.5 - Math.random());
+                cardPairs.forEach(item => { const card = document.createElement('div'); card.classList.add('game-card', 'relative', 'cursor-pointer'); card.dataset.name = item.name; card.innerHTML = `<div class="card-face card-front absolute w-full h-full bg-blue-400 rounded-lg flex items-center justify-center text-white text-2xl font-bold">?</div><div class="card-face card-back absolute w-full h-full bg-green-400 rounded-lg flex items-center justify-center text-white text-xl font-bold">${item.name}</div>`; gameBoard.appendChild(card); });
+            }
+            function flipCard() { if (lockBoard) return; if (this === firstCard) return; this.classList.add('is-flipped'); if (!firstCard) { firstCard = this; return; } secondCard = this; checkForMatch(); }
+            function checkForMatch() { let isMatch = firstCard.dataset.name === secondCard.dataset.name; isMatch ? disableCards() : unflipCards(); }
+            function disableCards() { firstCard.removeEventListener('click', flipCard); secondCard.removeEventListener('click', flipCard); resetBoard(); if (document.querySelectorAll('.is-flipped').length === gameItems.length * 2) { restartBtn.classList.remove('hidden'); } }
+            function unflipCards() { lockBoard = true; setTimeout(() => { firstCard.classList.remove('is-flipped'); secondCard.classList.remove('is-flipped'); resetBoard(); }, 1000); }
+            function resetBoard() { [firstCard, secondCard, lockBoard] = [null, null, false]; }
+            gameBoard.addEventListener('click', (e) => { const card = e.target.closest('.game-card'); if (card && !card.classList.contains('is-flipped')) { flipCard.call(card); } });
+            restartBtn.addEventListener('click', createGameBoard);
+
+            // --- Games Library Logic ---
+            const games = [ { title: 'Elements Builder', xp: 150, color: 'bg-cyan-300' }, { title: 'Microbe Hunt', xp: 100, color: 'bg-purple-300' }, { title: 'Microbe Hunt', xp: 150, rating: 4, color: 'bg-green-300' }, { title: 'Reaction Builder', xp: 150, rating: 3, color: 'bg-green-300' }, { title: 'Duper Expert', xp: 150, color: 'bg-cyan-300' }, { title: 'Solar System Saga', xp: 150, rating: 2, color: 'bg-yellow-300' }, { title: 'Reaction Chemistry', xp: 150, rating: 3, color: 'bg-green-300' }, { title: 'Fractions Puzzle', xp: 100, rating: 1, color: 'bg-yellow-300' }, { title: 'Electric Circuits', xp: 100, rating: 2, color: 'bg-purple-300' }, { title: 'Electric Circuits', xp: 150, rating: 3, color: 'bg-cyan-300' }, { title: 'Electric Circuits', xp: 150, rating: 2, color: 'bg-purple-300' }, { title: 'DNA Decoder', xp: 150, color: 'bg-yellow-300' }, ];
+            function renderGames() {
+                const gamesContainer = gamesLibraryScreen.querySelector('main');
+                gamesContainer.innerHTML = games.map(game => `<button class="${game.color} p-3 rounded-xl shadow-md flex flex-col justify-between text-left"><div class="text-slate-800 font-bold">${game.title}</div><div class="text-xs text-slate-700">+${game.xp} XP</div></button>`).join('');
+                gamesContainer.addEventListener('click', (e) => { if (e.target.closest('button')) { resetQuiz(); showScreen(quizScreen); } });
+            }
+            renderGames();
+
+            // --- Quiz Logic ---
+            const quizOptionsContainer = document.getElementById('quiz-options');
+            const nextQuestionBtn = document.getElementById('next-question-btn');
+            const correctAnswer = "Mitochondria";
+            function resetQuiz() { const optionButtons = quizOptionsContainer.querySelectorAll('.quiz-option-btn'); optionButtons.forEach(btn => { btn.disabled = false; btn.querySelector('.status-icon').innerHTML = ''; btn.classList.remove('opacity-50'); }); nextQuestionBtn.classList.add('invisible'); }
+            quizOptionsContainer.addEventListener('click', (e) => {
+                const selectedButton = e.target.closest('.quiz-option-btn'); if (!selectedButton) return;
+                const isCorrect = selectedButton.dataset.answer === correctAnswer;
+                const optionButtons = quizOptionsContainer.querySelectorAll('.quiz-option-btn');
+                optionButtons.forEach(btn => { btn.disabled = true; const statusIcon = btn.querySelector('.status-icon'); if (btn === selectedButton) { statusIcon.innerHTML = isCorrect ? '✔️' : '❌'; } else { btn.classList.add('opacity-50'); } });
+                nextQuestionBtn.classList.remove('invisible');
+            });
+            nextQuestionBtn.addEventListener('click', () => { alert("Next question would load here!"); resetQuiz(); });
+
+            // --- Profile Screen Logic ---
+            function renderStudentProfileScreen() {
+                const profileName = document.getElementById('profile-name');
+                const profileRole = document.getElementById('profile-role');
+                const profileDetailsList = document.getElementById('profile-details-list');
+                
+                profileName.textContent = userProfileData["What's your name?"] || 'Student';
+                profileRole.textContent = userProfileData['Role'] || 'Explorer';
+                
+                profileDetailsList.innerHTML = '';
+                for (const [key, value] of Object.entries(userProfileData)) {
+                    if (key !== 'Role' && key !== "What's your full name?") {
+                         const li = document.createElement('li');
+                         li.className = 'flex justify-between border-b pb-1';
+                         li.innerHTML = `<strong>${key}</strong> <span>${value}</span>`;
+                         profileDetailsList.appendChild(li);
+                    }
+                }
+            }
+
+            function renderTeacherProfileScreen() {
+                document.getElementById('teacher-profile-name').textContent = userProfileData["What's your full name?"] || 'Teacher';
+                document.getElementById('teacher-profile-school').textContent = userProfileData['What is your school name?'] || 'Your School';
+                const detailsList = document.getElementById('teacher-profile-details-list');
+                detailsList.innerHTML = '';
+                 for (const [key, value] of Object.entries(userProfileData)) {
+                    if (!['Role', "What's your full name?", 'What is your school name?'].includes(key)) {
+                        const li = document.createElement('li');
+                        li.className = 'flex justify-between border-b border-white/30 pb-1';
+                        li.innerHTML = `<strong>${key}</strong> <span>${value}</span>`;
+                        detailsList.appendChild(li);
+                    }
+                }
+            }
+
+            function handleProfileClick() {
+                if (userProfileData['Role'] === 'Teacher') {
+                    renderTeacherProfileScreen();
+                    showScreen(teacherProfileScreen);
+                } else {
+                    renderStudentProfileScreen();
+                    showScreen(profileScreen);
+                }
+            }
+
+
+            // --- Navigation Logic ---
+            function handleBackToDashboard() {
+                const role = userProfileData['Role'];
+                if (role === 'Teacher') {
+                    showScreen(teacherDashboardScreen);
+                } else {
+                    showScreen(dashboardScreen);
+                }
+            }
+            document.querySelectorAll('[id^="back-to-dashboard-btn"]').forEach(btn => btn.addEventListener('click', handleBackToDashboard));
+            document.querySelectorAll('[id^="nav-home"]').forEach(btn => btn.addEventListener('click', handleBackToDashboard));
+            
+            document.querySelectorAll('.nav-profile-btn').forEach(btn => btn.addEventListener('click', handleProfileClick));
+            
+            // Student specific navigation
+            document.getElementById('play-game-btn').addEventListener('click', () => { createGameBoard(); showScreen(playGameScreen); });
+            document.getElementById('nav-games').addEventListener('click', () => { createGameBoard(); showScreen(playGameScreen); });
+            document.getElementById('nav-games-2').addEventListener('click', () => { createGameBoard(); showScreen(playGameScreen); });
+            document.getElementById('nav-games-3').addEventListener('click', () => { createGameBoard(); showScreen(playGameScreen); });
+            document.getElementById('daily-quiz-btn').addEventListener('click', () => showScreen(gamesLibraryScreen));
+            document.getElementById('nav-quiz').addEventListener('click', () => showScreen(gamesLibraryScreen));
+            document.getElementById('nav-quiz-2').addEventListener('click', () => showScreen(gamesLibraryScreen));
+            document.getElementById('nav-quiz-3').addEventListener('click', () => showScreen(gamesLibraryScreen));
+            document.getElementById('achievements-btn').addEventListener('click', () => showScreen(achievementsScreen));
+            document.getElementById('nav-achievements').addEventListener('click', () => showScreen(achievementsScreen));
+            document.getElementById('nav-achievements-2').addEventListener('click', () => showScreen(achievementsScreen));
+            document.getElementById('nav-achievements-3').addEventListener('click', () => showScreen(achievementsScreen));
+            document.getElementById('back-to-library-btn').addEventListener('click', () => showScreen(gamesLibraryScreen));
+
+            // Teacher specific navigation
+            document.querySelectorAll('[id^="teacher-nav-home"]').forEach(btn => btn.addEventListener('click', () => showScreen(teacherDashboardScreen)));
+            document.querySelectorAll('[id^="teacher-nav-track"]').forEach(btn => btn.addEventListener('click', () => showScreen(analyticsScreen)));
+            document.querySelectorAll('[id^="teacher-nav-assign"]').forEach(btn => btn.addEventListener('click', () => alert('Assign Task feature coming soon!')));
+            document.getElementById('total-students-card').addEventListener('click', () => { renderStudentList(); showScreen(studentManagementScreen); });
+            document.getElementById('back-to-teacher-dashboard-btn').addEventListener('click', () => showScreen(teacherDashboardScreen));
+            document.getElementById('back-to-teacher-dashboard-btn-2').addEventListener('click', () => showScreen(teacherDashboardScreen));
+            document.getElementById('back-to-student-management-btn').addEventListener('click', () => showScreen(studentManagementScreen));
+
+        });
+    </script>
+</body>
+</html>
+
